@@ -1,0 +1,49 @@
+{
+	"name": "translation-overlay-cli",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Inspect PDFs, validate Translation Overlay v1 files, audit text fit and render local previews.",
+	"type": "module",
+	"engines": {
+		"node": "^24.15.0 || ^26.0.0"
+	},
+	"scripts": {
+		"pdf-overlay": "node scripts/pdf-overlay.ts",
+		"test": "node --test tests/*.test.ts",
+		"check": "svelte-check --tsconfig ./tsconfig.json"
+	},
+	"dependencies": {
+		"@fontsource-variable/alegreya": "6.0.1",
+		"@fontsource-variable/cinzel": "6.0.0",
+		"@fontsource-variable/cormorant-garamond": "6.0.1",
+		"@fontsource-variable/eb-garamond": "6.0.1",
+		"@fontsource-variable/literata": "6.0.2",
+		"@fontsource-variable/lora": "6.0.1",
+		"@fontsource-variable/montserrat": "6.0.1",
+		"@fontsource-variable/noto-sans": "6.0.1",
+		"@fontsource-variable/noto-serif": "6.0.1",
+		"@fontsource-variable/open-sans": "6.0.1",
+		"@fontsource-variable/oswald": "6.0.1",
+		"@fontsource-variable/playfair-display": "6.0.1",
+		"@fontsource-variable/roboto": "6.0.1",
+		"@fontsource-variable/roboto-condensed": "6.0.1",
+		"@fontsource-variable/roboto-mono": "6.0.1",
+		"@fontsource-variable/source-serif-4": "6.0.2",
+		"@fontsource/noto-sans-symbols-2": "6.0.0",
+		"@fontsource/old-standard-tt": "6.0.1",
+		"@fontsource/pt-sans": "6.0.0",
+		"@fontsource/pt-serif": "6.0.0",
+		"@napi-rs/canvas": "1.2.1",
+		"@sveltejs/vite-plugin-svelte": "7.4.0",
+		"pdfjs-dist": "6.5.438",
+		"playwright-core": "1.66.1",
+		"svelte": "5.63.0",
+		"vite": "8.4.6",
+		"zod": "4.6.7"
+	},
+	"devDependencies": {
+		"@types/node": "26.6.12",
+		"svelte-check": "4.8.2",
+		"typescript": "6.0.3"
+	}
+}

@@ -1,0 +1,9 @@
+node_modules/
+.env*
+.DS_Store
+*.pdf
+*.png
+layout.json
+translation.json
+audit.json
+previews/
