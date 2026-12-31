@@ -23,9 +23,17 @@ export const fonts = [
 	"Source Serif 4"
 ] as const;
 
-export function fontFamily(font: (typeof fonts)[number]) {
+export const fallbackFont = "Noto Sans";
+
+export function isBundledFont(font: string) {
+	return fonts.some((family) => family === font);
+}
+
+export function fontFamily(font: string) {
+	const fallback = `"${fallbackFont} Variable", "Noto Sans Symbols 2", sans-serif`;
+	if (!isBundledFont(font) || font === fallbackFont) return fallback;
 	const fixed = ["PT Sans", "PT Serif", "Old Standard TT", "Noto Sans Symbols 2"].includes(font);
-	return `"${font}${fixed ? "" : " Variable"}", "Noto Sans Variable", "Noto Sans Symbols 2", sans-serif`;
+	return `"${font}${fixed ? "" : " Variable"}", ${fallback}`;
 }
 
 export const paletteLimit = 24;
@@ -68,7 +76,13 @@ export type Run = z.infer<typeof run>;
 export const languageTag = /^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$/;
 const typography = {
 	color,
-	font: z.enum(fonts),
+	font: z
+		.string()
+		.trim()
+		.min(1)
+		.max(128)
+		.regex(/^[A-Za-z0-9\u00c0-\uffff][A-Za-z0-9\u00c0-\uffff .&'+_-]*$/)
+		.describe(`Font family name. Unavailable families render in ${fallbackFont}.`),
 	size: z.number().min(4).max(144).describe("Font size in PDF points."),
 	lineHeight: z.number().min(0.8).max(3).describe("Multiplier of the font size."),
 	tracking: z

@@ -6,13 +6,47 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { bundle } from "../scripts/overlay-bundle.ts";
 import { pageNumbers } from "../scripts/pdf-overlay.ts";
-import { blank } from "../src/translation.ts";
+import { blank, fontFamily, readTranslation } from "../src/translation.ts";
 
 test("page ranges preserve order, deduplicate and enforce PDF bounds", () => {
 	assert.deepEqual(pageNumbers(3), [1, 2, 3]);
 	assert.deepEqual(pageNumbers(5, "4,1-3,2"), [4, 1, 2, 3]);
 	for (const range of ["0", "4-2", "1-6", "2,", "x"]) {
 		assert.throws(() => pageNumbers(5, range), /Invalid PDF page range/);
+	}
+});
+
+test("unbundled fonts are preserved in overlays and fall back to Noto Sans for rendering", () => {
+	const formatting = {
+		font: "Atkinson Hyperlegible",
+		size: 12,
+		lineHeight: 1.3,
+		color: "#000000",
+		align: "left",
+		bold: false,
+		italic: false,
+		underline: false,
+		autoFit: true
+	};
+	const block = { ...formatting, page: 1, x: 0, y: 0, width: 2000, height: 1000 };
+	const overlay = {
+		...blank(1),
+		layers: [
+			{ ...block, id: 1, kind: "text", text: "Title" },
+			{ ...block, id: 2, y: 1000, kind: "table", header: false, cells: [["Cell"]] }
+		],
+		styles: [{ name: "Body", formatting }]
+	};
+	const data = readTranslation(JSON.stringify(overlay));
+	assert.partialDeepStrictEqual(data, overlay);
+	assert.equal(fontFamily(formatting.font), fontFamily("Noto Sans"));
+	assert.match(fontFamily("Noto Sans"), /^"Noto Sans Variable"/);
+	assert.match(fontFamily("PT Serif"), /^"PT Serif"/);
+	assert.match(fontFamily("Lora"), /^"Lora Variable"/);
+	for (const font of [" ", "A".repeat(129), "url(x)", "Lora, serif"]) {
+		assert.throws(() => readTranslation(JSON.stringify({
+			...overlay, layers: [{ ...overlay.layers[0], font }]
+		})), /layers.0.font/);
 	}
 });
 

@@ -36,6 +36,8 @@ Keep the PDF, extracted text and previews private. Share only the translation JS
 
 ## File format
 
+Use the requested font family name in text layers, tables and saved styles. If the family is unavailable, audit and render use the bundled Noto Sans and leave the JSON unchanged. Recheck text fit after adding the requested font.
+
 An empty overlay for a one-page PDF looks like this.
 
 ```json
